@@ -21,6 +21,8 @@ def build_review() -> str:
     text = REVIEW.strip()
     if not text:
         raise ValueError("review must not be empty or only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("review must stay one line")
     if len(text) > 200:
         raise ValueError(f"review is {len(text)} chars, over the 200-char gate")
     return text
